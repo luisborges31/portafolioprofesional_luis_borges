@@ -1,0 +1,99 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "matriz_municipio_estrato",
+  "position": {
+    "x": 10,
+    "y": 500,
+    "z": 7000,
+    "height": 560,
+    "width": 1900,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DIM_MUNICIPIO"
+                    }
+                  },
+                  "Property": "Municipio"
+                }
+              },
+              "queryRef": "DIM_MUNICIPIO.Municipio",
+              "nativeQueryRef": "Municipio",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DIM_ESTRATO"
+                    }
+                  },
+                  "Property": "Categoria"
+                }
+              },
+              "queryRef": "DIM_ESTRATO.Categoria",
+              "nativeQueryRef": "Categoria",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ANALISIS_CUOTAS"
+                    }
+                  },
+                  "Property": "Muestra demográfica"
+                }
+              },
+              "queryRef": "ANALISIS_CUOTAS.Muestra demográfica",
+              "nativeQueryRef": "Muestra demográfica",
+              "active": false
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ANALISIS_CUOTAS"
+                    }
+                  },
+                  "Property": "Levantamiento informado central"
+                }
+              },
+              "queryRef": "ANALISIS_CUOTAS.Levantamiento informado central",
+              "nativeQueryRef": "Levantamiento informado central",
+              "active": false
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ANALISIS_CUOTAS"
+                    }
+                  },
+                  "Property": "Balance demográfico"
+                }
+              },
+              "queryRef": "ANALISIS_CUOTAS.Balance demográfico",
+              "nativeQueryRef": "Balance demográfico",
+              "active": false
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

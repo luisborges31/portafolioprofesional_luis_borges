@@ -1,0 +1,57 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "sector_efectivas_07",
+  "position": {
+    "x": 1450,
+    "y": 120,
+    "z": 4000,
+    "height": 235,
+    "width": 460,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "REGISTRO_ENCUESTAS"
+                    }
+                  },
+                  "Property": "Parroquia / Sector"
+                }
+              },
+              "queryRef": "REGISTRO_ENCUESTAS.Parroquia / Sector",
+              "nativeQueryRef": "Parroquia / Sector",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "REGISTRO_ENCUESTAS"
+                    }
+                  },
+                  "Property": "Encuestas efectivas por sector (Top 10)"
+                }
+              },
+              "queryRef": "REGISTRO_ENCUESTAS.Encuestas efectivas por sector (Top 10)",
+              "nativeQueryRef": "Entrevistas efectivas"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

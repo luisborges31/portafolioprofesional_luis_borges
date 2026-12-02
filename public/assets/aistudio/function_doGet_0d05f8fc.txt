@@ -1,0 +1,89 @@
+function doGet() {
+  return HtmlService.createHtmlOutputFromFile('Index')
+    .setTitle('Registro de Campo - Encuestas Aragua')
+    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL)
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1.0');
+}
+
+// Conversión precisa de WGS84 (Lat, Lon) a UTM Zona 19N (Aragua / Venezuela - EPSG:32619)
+function latLonToUtm19N(lat, lon) {
+  const a = 6378137.0; // Semieje mayor WGS84
+  const f = 1 / 298.257223563;
+  const b = a * (1 - f);
+  const e2 = (a * a - b * b) / (a * a);
+  const ep2 = (a * a - b * b) / (b * b);
+  const k0 = 0.9996;
+  const lambda0 = -69.0 * Math.PI / 180.0; // Meridiano central Zona 19 (-69°)
+
+  const phi = lat * Math.PI / 180.0;
+  const lambda = lon * Math.PI / 180.0;
+
+  const N = a / Math.sqrt(1 - e2 * Math.sin(phi) * Math.sin(phi));
+  const T = Math.tan(phi) * Math.tan(phi);
+  const C = ep2 * Math.cos(phi) * Math.cos(phi);
+  const A = Math.cos(phi) * (lambda - lambda0);
+
+  const M = a * ((1 - e2 / 4 - 3 * e2 * e2 / 64 - 5 * e2 * e2 * e2 / 256) * phi
+    - (3 * e2 / 8 + 3 * e2 * e2 / 32 + 45 * e2 * e2 * e2 / 1024) * Math.sin(2 * phi)
+    + (15 * e2 * e2 / 256 + 45 * e2 * e2 * e2 / 1024) * Math.sin(4 * phi)
+    - (35 * e2 * e2 * e2 / 3072) * Math.sin(6 * phi));
+
+  const x = k0 * N * (A + (1 - T + C) * Math.pow(A, 3) / 6
+    + (5 - 18 * T + T * T + 72 * C - 58 * ep2) * Math.pow(A, 5) / 120) + 500000.0;
+
+  const y = k0 * (M + N * Math.tan(phi) * (A * A / 2
+    + (5 - T + 9 * C + 4 * C * C) * Math.pow(A, 4) / 24
+    + (61 - 58 * T + T * T + 600 * C - 330 * ep2) * Math.pow(A, 6) / 720));
+
+  return { utmX: Math.round(x), utmY: Math.round(y) };
+}
+
+function registrarEncuesta(data) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sheet = ss.getSheetByName('REGISTRO_ENCUESTAS');
+  if (!sheet) throw new Error('No se encontró la pestaña REGISTRO_ENCUESTAS');
+
+  // Determinar la siguiente fila disponible buscando en Columna C (ID Encuestador)
+  const lastRow = sheet.getLastRow();
+  let nextRow = 2;
+  for (let r = 2; r <= Math.max(lastRow, 2); r++) {
+    const val = sheet.getRange(r, 3).getValue();
+    if (!val || val === '') {
+      nextRow = r;
+      break;
+    }
+    if (r === lastRow) nextRow = lastRow + 1;
+  }
+
+  // Generar correlativo secuencial REG-0001
+  const idEncuesta = 'REG-' + ('0000' + (nextRow - 1)).slice(-4);
+  const fecha = new Date();
+
+  // Coordenadas y conversión
+  const lat = parseFloat(data.lat);
+  const lon = parseFloat(data.lon);
+  if (isNaN(lat) || isNaN(lon)) {
+    throw new Error('Coordenadas GPS no válidas.');
+  }
+
+  const utm = latLonToUtm19N(lat, lon);
+  const mapsUrl = `https://www.google.com/maps?q=${lat},${lon}`;
+
+  // Insertar en REGISTRO_ENCUESTAS (Columnas A:N)
+  sheet.getRange(nextRow, 1).setValue(idEncuesta);
+  sheet.getRange(nextRow, 2).setValue(fecha);
+  sheet.getRange(nextRow, 3).setValue(data.encuestador);
+  sheet.getRange(nextRow, 4).setValue(data.municipio);
+  sheet.getRange(nextRow, 5).setValue(data.parroquia);
+  sheet.getRange(nextRow, 6).setValue(data.sexo);
+  sheet.getRange(nextRow, 7).setValue(data.rangoEdad);
+  sheet.getRange(nextRow, 8).setValue(data.estatus);
+  sheet.getRange(nextRow, 9).setValue('19N');
+  sheet.getRange(nextRow, 10).setValue(utm.utmX);
+  sheet.getRange(nextRow, 11).setValue(utm.utmY);
+  sheet.getRange(nextRow, 12).setValue(lat);
+  sheet.getRange(nextRow, 13).setValue(lon);
+  sheet.getRange(nextRow, 14).setValue(mapsUrl);
+
+  return { exito: true, id: idEncuesta };
+}

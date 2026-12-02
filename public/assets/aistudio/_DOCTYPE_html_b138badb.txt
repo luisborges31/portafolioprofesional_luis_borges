@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Registro de Encuestas - Aragua</title>
+  <style>
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background-color: #f1f5f9; margin: 0; padding: 16px; color: #0f172a; }
+    .card { background: #ffffff; border-radius: 12px; padding: 22px; max-width: 480px; margin: 0 auto; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+    h2 { margin-top: 0; color: #1e3a8a; font-size: 1.25rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; }
+    .field { margin-bottom: 14px; }
+    label { display: block; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: #475569; margin-bottom: 5px; }
+    select, input { width: 100%; padding: 11px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; background: #fff; }
+    select:focus, input:focus { border-color: #2563eb; outline: none; }
+    
+    /* Panel GPS: Visible pero estrictamente inalterable */
+    .gps-panel { background-color: #f0fdf4; border: 1.5px solid #86efac; border-radius: 8px; padding: 12px; margin-bottom: 16px; }
+    .gps-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .gps-title { font-weight: 700; color: #166534; font-size: 0.85rem; }
+    .gps-badge { font-size: 0.75rem; background: #dcfce7; color: #15803d; padding: 2px 8px; border-radius: 4px; font-weight: 700; }
+    .gps-input-locked { 
+      background: #f8fafc; 
+      border: 1px solid #cbd5e1; 
+      color: #1e293b; 
+      font-family: monospace; 
+      font-size: 0.9rem; 
+      font-weight: 700; 
+      pointer-events: none; /* Bloquea cualquier interacción táctil o clic */
+      user-select: none;    /* Impide selección o pegado de texto */
+      cursor: not-allowed;
+    }
+    
+    .btn-submit { width: 100%; background: #1d4ed8; color: #fff; border: none; padding: 14px; border-radius: 8px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: background 0.2s; margin-top: 8px; }
+    .btn-submit:hover { background: #1e40af; }
+    .btn-submit:disabled { background: #94a3b8; cursor: not-allowed; }
+    .success-msg { display: none; background: #ecfdf5; border: 1px solid #6ee7b7; color: #065f46; padding: 14px; border-radius: 8px; text-align: center; font-weight: 600; margin-top: 15px; }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h2>📋 Registro de Campo - Aragua</h2>
+  
+  <form id="surveyForm" onsubmit="enviarFormulario(event)">
+    
+    <!-- GPS Satelital Visible e Inalterable -->
+    <div class="gps-panel">
+      <div class="gps-header">
+        <span class="gps-title">🛰️ Coordenadas GPS (Automáticas)</span>
+        <span class="gps-badge" id="gpsStatus">Obteniendo GPS...</span>
+      </div>
+      <div style="display: flex; gap: 8px;">
+        <div style="flex: 1;">
+          <label style="font-size: 0.7rem;">Latitud</label>
+          <input type="text" id="lat" class="gps-input-locked" readonly required placeholder="Latitud">
+        </div>
+        <div style="flex: 1;">
+          <label style="font-size: 0.7rem;">Longitud</label>
+          <input type="text" id="lon" class="gps-input-locked" readonly required placeholder="Longitud">
+        </div>
+      </div>
+      <div id="gpsAccuracy" style="font-size: 0.75rem; color: #15803d; margin-top: 6px;"></div>
+    </div>
+
+    <!-- ID Encuestador (15 Encuestadores) -->
+    <div class="field">
+      <label>ID Encuestador</label>
+      <select id="encuestador" required>
+        <option value="">Seleccione su código...</option>
+      </select>
+    </div>
+
+    <!-- Municipio (8 Municipios Oficiales) -->
+    <div class="field">
+      <label>Municipio</label>
+      <select id="municipio" required>
+        <option value="">Seleccione el municipio...</option>
+        <option value="GIRARDOT">GIRARDOT</option>
+        <option value="JOSÉ FELIX RIBAS">JOSÉ FELIX RIBAS</option>
+        <option value="LIBERTADOR">LIBERTADOR</option>
+        <option value="SANTIAGO MARIÑO">SANTIAGO MARIÑO</option>
+        <option value="SANTOS MICHELENA">SANTOS MICHELENA</option>
+        <option value="SUCRE">SUCRE</option>
+        <option value="ZAMORA">ZAMORA</option>
+        <option value="FRANCISCO LINARES ALCÁNTARA">FRANCISCO LINARES ALCÁNTARA</option>
+      </select>
+    </div>
+
+    <!-- Parroquia / Sector -->
+    <div class="field">
+      <label>Parroquia / Sector / Dirección</label>
+      <input type="text" id="parroquia" required placeholder="Ej: San Joaquín, Calle 4, Ref. Escuela">
+    </div>
+
+    <!-- Sexo -->
+    <div class="field">
+      <label>Sexo del Informante</label>
+      <select id="sexo" required>
+        <option value="">Seleccione sexo...</option>
+        <option value="Femenino">Femenino</option>
+        <option value="Masculino">Masculino</option>
+      </select>
+    </div>
+
+    <!-- Rango de Edad (6 Grupos Censales) -->
+    <div class="field">
+      <label>Rango de Edad</label>
+      <select id="rangoEdad" required>
+        <option value="">Seleccione rango...</option>
+        <option value="15-19">15-19 años</option>
+        <option value="20-25">20-25 años</option>
+        <option value="26-35">26-35 años</option>
+        <option value="36-45">36-45 años</option>
+        <option value="46-54">46-54 años</option>
+        <option value="55+">55+ años</option>
+      </select>
+    </div>
+
+    <!-- Estatus Encuesta -->
+    <div class="field">
+      <label>Estatus de la Encuesta</label>
+      <select id="estatus" required>
+        <option value="Efectiva">Efectiva</option>
+        <option value="Reemplazo">Reemplazo</option>
+        <option value="Incompleta">Incompleta</option>
+      </select>
+    </div>
+
+    <button type="submit" id="btnSubmit" class="btn-submit" disabled>Esperando señal GPS...</button>
+  </form>
+
+  <div id="successMsg" class="success-msg">
+    ✅ ¡Encuesta registrada con éxito! ID: <span id="savedId"></span>
+  </div>
+</div>
+
+<script>
+  // Cargar lista oficial de 15 encuestadores (ENC-01 a ENC-15)
+  const selectEnc = document.getElementById('encuestador');
+  for (let i = 1; i <= 15; i++) {
+    const code = 'ENC-' + (i < 10 ? '0' + i : i);
+    const opt = document.createElement('option');
+    opt.value = code;
+    opt.textContent = code;
+    selectEnc.appendChild(opt);
+  }
+
+  // Captura obligatoria de señal GPS
+  function capturarGps() {
+    if (!navigator.geolocation) {
+      document.getElementById('gpsStatus').innerText = 'No compatible';
+      alert('Su dispositivo no soporta geolocalización GPS.');
+      return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        document.getElementById('lat').value = pos.coords.latitude.toFixed(6);
+        document.getElementById('lon').value = pos.coords.longitude.toFixed(6);
+        document.getElementById('gpsStatus').innerText = '✓ Fijo';
+        document.getElementById('gpsAccuracy').innerText = 'Precisión satelital: ±' + Math.round(pos.coords.accuracy) + ' metros';
+        
+        const btn = document.getElementById('btnSubmit');
+        btn.disabled = false;
+        btn.innerText = 'Enviar Encuesta';
+      },
+      (err) => {
+        document.getElementById('gpsStatus').innerText = 'Sin señal GPS';
+        document.getElementById('gpsAccuracy').innerText = 'Active la ubicación de su teléfono y recargue la página.';
+      },
+      { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+    );
+  }
+
+  window.onload = capturarGps;
+
+  function enviarFormulario(e) {
+    e.preventDefault();
+    const btn = document.getElementById('btnSubmit');
+    btn.disabled = true;
+    btn.innerText = 'Guardando en Sheets...';
+
+    const payload = {
+      encuestador: document.getElementById('encuestador').value,
+      municipio: document.getElementById('municipio').value,
+      parroquia: document.getElementById('parroquia').value,
+      sexo: document.getElementById('sexo').value,
+      rangoEdad: document.getElementById('rangoEdad').value,
+      estatus: document.getElementById('estatus').value,
+      lat: document.getElementById('lat').value,
+      lon: document.getElementById('lon').value
+    };
+
+    google.script.run
+      .withSuccessHandler((res) => {
+        document.getElementById('savedId').innerText = res.id;
+        document.getElementById('successMsg').style.display = 'block';
+        document.getElementById('surveyForm').reset();
+        capturarGps(); // Refrescar GPS para el siguiente levantamiento
+        setTimeout(() => { document.getElementById('successMsg').style.display = 'none'; }, 4000);
+      })
+      .withFailureHandler((err) => {
+        alert('Error al registrar: ' + err.message);
+        btn.disabled = false;
+        btn.innerText = 'Reintentar Enviar';
+      })
+      .registrarEncuesta(payload);
+  }
+</script>
+
+</body>
+</html>

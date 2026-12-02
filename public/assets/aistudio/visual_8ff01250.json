@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "kpi_cuota_02",
+  "position": {
+    "x": 330,
+    "y": 5,
+    "z": 7000,
+    "height": 95,
+    "width": 300,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "REGISTRO_ENCUESTAS"
+                    }
+                  },
+                  "Property": "Cuota total oficial"
+                }
+              },
+              "queryRef": "REGISTRO_ENCUESTAS.Cuota total oficial",
+              "nativeQueryRef": "Cuota total"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

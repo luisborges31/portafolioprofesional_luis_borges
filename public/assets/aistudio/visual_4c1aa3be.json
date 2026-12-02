@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "kpi_cobertura_gps_06",
+  "position": {
+    "x": 1610,
+    "y": 5,
+    "z": 6000,
+    "height": 95,
+    "width": 300,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "REGISTRO_ENCUESTAS"
+                    }
+                  },
+                  "Property": "Cobertura geográfica (puntos porcentuales)"
+                }
+              },
+              "queryRef": "REGISTRO_ENCUESTAS.Cobertura geográfica (puntos porcentuales)",
+              "nativeQueryRef": "Cobertura GPS vÃ¡lida"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

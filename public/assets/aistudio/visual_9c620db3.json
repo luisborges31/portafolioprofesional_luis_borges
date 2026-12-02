@@ -1,0 +1,103 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "9c47aec1ebd1be694315",
+  "position": {
+    "x": 10,
+    "y": 120,
+    "z": 3000,
+    "height": 235,
+    "width": 460,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CUOTA_ENCUESTADOR"
+                    }
+                  },
+                  "Property": "ID Encuestador"
+                }
+              },
+              "queryRef": "CUOTA_ENCUESTADOR.ID Encuestador",
+              "nativeQueryRef": "ID Encuestador",
+              "active": true
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CUOTA_ENCUESTADOR"
+                    }
+                  },
+                  "Property": "Pendientes sin compensar"
+                }
+              },
+              "queryRef": "CUOTA_ENCUESTADOR.Pendientes sin compensar",
+              "nativeQueryRef": "Pendientes"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CUOTA_ENCUESTADOR"
+                    }
+                  },
+                  "Property": "Exceso sobre cuota"
+                }
+              },
+              "queryRef": "CUOTA_ENCUESTADOR.Exceso sobre cuota",
+              "nativeQueryRef": "Exceso"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "REGISTRO_ENCUESTAS"
+                    }
+                  },
+                  "Property": "Encuestas efectivas"
+                }
+              },
+              "queryRef": "REGISTRO_ENCUESTAS.Encuestas efectivas",
+              "nativeQueryRef": "Efectivas"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CUOTA_ENCUESTADOR"
+                    }
+                  },
+                  "Property": "Cuota asignada"
+                }
+              },
+              "queryRef": "CUOTA_ENCUESTADOR.Cuota asignada",
+              "nativeQueryRef": "Cuota asignada"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "kpi_encuestador_01",
+  "position": {
+    "x": 10,
+    "y": 10,
+    "z": 3000,
+    "height": 100,
+    "width": 300,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CUOTA_ENCUESTADOR"
+                    }
+                  },
+                  "Property": "Cuota asignada"
+                }
+              },
+              "queryRef": "CUOTA_ENCUESTADOR.Cuota asignada",
+              "nativeQueryRef": "Cuota asignada"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

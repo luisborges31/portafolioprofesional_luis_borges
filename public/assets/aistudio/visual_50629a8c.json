@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "kpi_encuestador_05",
+  "position": {
+    "x": 1250,
+    "y": 10,
+    "z": 7000,
+    "height": 100,
+    "width": 300,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "REGISTRO_ENCUESTAS"
+                    }
+                  },
+                  "Property": "Promedio diario por persona-jornada"
+                }
+              },
+              "queryRef": "REGISTRO_ENCUESTAS.Promedio diario por persona-jornada",
+              "nativeQueryRef": "Promedio diario por persona-jornada"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "kpi_encuestador_06",
+  "position": {
+    "x": 1560,
+    "y": 10,
+    "z": 8000,
+    "height": 100,
+    "width": 300,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "REGISTRO_ENCUESTAS"
+                    }
+                  },
+                  "Property": "Fecha proyectada de cierre"
+                }
+              },
+              "queryRef": "REGISTRO_ENCUESTAS.Fecha proyectada de cierre",
+              "nativeQueryRef": "Fecha proyectada de cierre"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

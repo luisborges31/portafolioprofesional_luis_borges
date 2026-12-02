@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "kpi_conciliacion_02",
+  "position": {
+    "x": 320,
+    "y": 10,
+    "z": 2000,
+    "height": 100,
+    "width": 300,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ANALISIS_CUOTAS"
+                    }
+                  },
+                  "Property": "Levantamiento informado central"
+                }
+              },
+              "queryRef": "ANALISIS_CUOTAS.Levantamiento informado central",
+              "nativeQueryRef": "Levantamiento informado central"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "detalle_demografico_encuestador",
+  "position": {
+    "x": 10,
+    "y": 550,
+    "z": 0,
+    "height": 510,
+    "width": 900,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DIM_ESTRATO"
+                    }
+                  },
+                  "Property": "Categoria"
+                }
+              },
+              "queryRef": "DIM_ESTRATO.Categoria",
+              "nativeQueryRef": "Categoria",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CUOTA_ENCUESTADOR"
+                    }
+                  },
+                  "Property": "Cuota demográfica proporcional encuestador"
+                }
+              },
+              "queryRef": "CUOTA_ENCUESTADOR.Cuota demográfica proporcional encuestador",
+              "nativeQueryRef": "Cuota demográfica proporcional encuestador",
+              "active": false
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "REGISTRO_ENCUESTAS"
+                    }
+                  },
+                  "Property": "Encuestas efectivas"
+                }
+              },
+              "queryRef": "REGISTRO_ENCUESTAS.Encuestas efectivas",
+              "nativeQueryRef": "Encuestas efectivas",
+              "active": false
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CUOTA_ENCUESTADOR"
+                    }
+                  },
+                  "Property": "Diferencia cuota demográfica encuestador"
+                }
+              },
+              "queryRef": "CUOTA_ENCUESTADOR.Diferencia cuota demográfica encuestador",
+              "nativeQueryRef": "Diferencia cuota demográfica encuestador",
+              "active": false
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CUOTA_ENCUESTADOR"
+                    }
+                  },
+                  "Property": "% Cumplimiento cuota demográfica encuestador"
+                }
+              },
+              "queryRef": "CUOTA_ENCUESTADOR.% Cumplimiento cuota demográfica encuestador",
+              "nativeQueryRef": "% Cumplimiento cuota demográfica encuestador",
+              "active": false
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CUOTA_ENCUESTADOR"
+                    }
+                  },
+                  "Property": "Estado cuota demográfica encuestador"
+                }
+              },
+              "queryRef": "CUOTA_ENCUESTADOR.Estado cuota demográfica encuestador",
+              "nativeQueryRef": "Estado cuota demográfica encuestador",
+              "active": false
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

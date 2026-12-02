@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "kpi_avance_04",
+  "position": {
+    "x": 970,
+    "y": 5,
+    "z": 5000,
+    "height": 95,
+    "width": 300,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "REGISTRO_ENCUESTAS"
+                    }
+                  },
+                  "Property": "Cumplimiento cuota (puntos porcentuales)"
+                }
+              },
+              "queryRef": "REGISTRO_ENCUESTAS.Cumplimiento cuota (puntos porcentuales)",
+              "nativeQueryRef": "% Cumplimiento"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

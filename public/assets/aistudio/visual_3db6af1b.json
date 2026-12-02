@@ -1,0 +1,114 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "detalle_por_encuestador",
+  "position": {
+    "x": 930,
+    "y": 550,
+    "z": 1000,
+    "height": 510,
+    "width": 980,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CUOTA_ENCUESTADOR"
+                    }
+                  },
+                  "Property": "ID Encuestador"
+                }
+              },
+              "queryRef": "CUOTA_ENCUESTADOR.ID Encuestador",
+              "nativeQueryRef": "ID Encuestador",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CUOTA_ENCUESTADOR"
+                    }
+                  },
+                  "Property": "Municipio"
+                }
+              },
+              "queryRef": "CUOTA_ENCUESTADOR.Municipio",
+              "nativeQueryRef": "Municipio",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CUOTA_ENCUESTADOR"
+                    }
+                  },
+                  "Property": "Cuota asignada"
+                }
+              },
+              "queryRef": "CUOTA_ENCUESTADOR.Cuota asignada",
+              "nativeQueryRef": "Cuota asignada",
+              "active": false
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "REGISTRO_ENCUESTAS"
+                    }
+                  },
+                  "Property": "Encuestas efectivas"
+                }
+              },
+              "queryRef": "REGISTRO_ENCUESTAS.Encuestas efectivas",
+              "nativeQueryRef": "Encuestas efectivas",
+              "active": false
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CUOTA_ENCUESTADOR"
+                    }
+                  },
+                  "Property": "Pendientes sin compensar"
+                }
+              },
+              "queryRef": "CUOTA_ENCUESTADOR.Pendientes sin compensar",
+              "nativeQueryRef": "Pendientes sin compensar",
+              "active": false
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CUOTA_ENCUESTADOR"
+                    }
+                  },
+                  "Property": "% Cumplimiento encuestador"
+                }
+              },
+              "queryRef": "CUOTA_ENCUESTADOR.% Cumplimiento encuestador",
+              "nativeQueryRef": "% Cumplimiento encuestador",
+              "active": false
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "ritmo_jornada_diaria",
+  "position": {
+    "x": 290,
+    "y": 130,
+    "z": 10000,
+    "height": 400,
+    "width": 900,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "REGISTRO_ENCUESTAS"
+                    }
+                  },
+                  "Property": "Fecha dia"
+                }
+              },
+              "queryRef": "REGISTRO_ENCUESTAS.Fecha dia",
+              "nativeQueryRef": "Fecha dia",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "REGISTRO_ENCUESTAS"
+                    }
+                  },
+                  "Property": "Encuestas efectivas"
+                }
+              },
+              "queryRef": "REGISTRO_ENCUESTAS.Encuestas efectivas",
+              "nativeQueryRef": "Encuestas efectivas"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "REGISTRO_ENCUESTAS"
+                    }
+                  },
+                  "Property": "Promedio diario por persona-jornada"
+                }
+              },
+              "queryRef": "REGISTRO_ENCUESTAS.Promedio diario por persona-jornada",
+              "nativeQueryRef": "Promedio diario por persona-jornada"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "REGISTRO_ENCUESTAS"
+                    }
+                  },
+                  "Property": "Límite inferior ritmo diario ±2σ"
+                }
+              },
+              "queryRef": "REGISTRO_ENCUESTAS.Límite inferior ritmo diario ±2σ",
+              "nativeQueryRef": "Límite inferior ritmo diario ±2σ"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "REGISTRO_ENCUESTAS"
+                    }
+                  },
+                  "Property": "Límite superior ritmo diario ±2σ"
+                }
+              },
+              "queryRef": "REGISTRO_ENCUESTAS.Límite superior ritmo diario ±2σ",
+              "nativeQueryRef": "Límite superior ritmo diario ±2σ"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

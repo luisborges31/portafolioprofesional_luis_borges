@@ -1,0 +1,71 @@
+{
+  "position": {
+    "width": 920,
+    "y": 130,
+    "z": 0,
+    "x": 10,
+    "tabOrder": 0,
+    "height": 400
+  },
+  "name": "central_vs_registro_municipio",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "visual": {
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DIM_MUNICIPIO"
+                    }
+                  },
+                  "Property": "Municipio"
+                }
+              },
+              "active": true,
+              "nativeQueryRef": "Municipio",
+              "queryRef": "DIM_MUNICIPIO.Municipio"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ANALISIS_CUOTAS"
+                    }
+                  },
+                  "Property": "Levantamiento informado central"
+                }
+              },
+              "nativeQueryRef": "Levantamiento informado central",
+              "queryRef": "ANALISIS_CUOTAS.Levantamiento informado central"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "REGISTRO_ENCUESTAS"
+                    }
+                  },
+                  "Property": "Encuestas efectivas"
+                }
+              },
+              "nativeQueryRef": "Encuestas efectivas",
+              "queryRef": "REGISTRO_ENCUESTAS.Encuestas efectivas"
+            }
+          ]
+        }
+      }
+    },
+    "visualType": "clusteredBarChart",
+    "drillFilterOtherVisuals": true
+  }
+}

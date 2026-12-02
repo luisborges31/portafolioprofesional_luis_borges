@@ -1,0 +1,114 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "tabla_conciliacion_municipal",
+  "position": {
+    "x": 10,
+    "y": 560,
+    "z": 7000,
+    "height": 500,
+    "width": 1900,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DIM_MUNICIPIO"
+                    }
+                  },
+                  "Property": "Municipio"
+                }
+              },
+              "queryRef": "DIM_MUNICIPIO.Municipio",
+              "nativeQueryRef": "Municipio",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ANALISIS_CUOTAS"
+                    }
+                  },
+                  "Property": "Muestra demográfica"
+                }
+              },
+              "queryRef": "ANALISIS_CUOTAS.Muestra demográfica",
+              "nativeQueryRef": "Muestra demográfica",
+              "active": false
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ANALISIS_CUOTAS"
+                    }
+                  },
+                  "Property": "Levantamiento informado central"
+                }
+              },
+              "queryRef": "ANALISIS_CUOTAS.Levantamiento informado central",
+              "nativeQueryRef": "Levantamiento informado central",
+              "active": false
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "REGISTRO_ENCUESTAS"
+                    }
+                  },
+                  "Property": "Encuestas efectivas"
+                }
+              },
+              "queryRef": "REGISTRO_ENCUESTAS.Encuestas efectivas",
+              "nativeQueryRef": "Encuestas efectivas",
+              "active": false
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "REGISTRO_ENCUESTAS"
+                    }
+                  },
+                  "Property": "Discrepancia central vs efectivas"
+                }
+              },
+              "queryRef": "REGISTRO_ENCUESTAS.Discrepancia central vs efectivas",
+              "nativeQueryRef": "Discrepancia central vs efectivas",
+              "active": false
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ANALISIS_CUOTAS"
+                    }
+                  },
+                  "Property": "Diagnóstico CV municipal"
+                }
+              },
+              "queryRef": "ANALISIS_CUOTAS.Diagnóstico CV municipal",
+              "nativeQueryRef": "Diagnóstico CV municipal",
+              "active": false
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

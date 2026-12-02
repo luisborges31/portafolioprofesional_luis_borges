@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "kpi_conciliacion_05",
+  "position": {
+    "x": 1250,
+    "y": 10,
+    "z": 5000,
+    "height": 100,
+    "width": 300,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ANALISIS_CUOTAS"
+                    }
+                  },
+                  "Property": "% Cumplimiento demográfico"
+                }
+              },
+              "queryRef": "ANALISIS_CUOTAS.% Cumplimiento demográfico",
+              "nativeQueryRef": "% Cumplimiento demográfico"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

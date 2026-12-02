@@ -1,0 +1,139 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1086,
+            "y": 37.5
+          },
+          "nodeIndex": "REGISTRO_ENCUESTAS",
+          "nodeLineageTag": "2426229b-c8ef-4255-94ba-706796611b90",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 568,
+            "y": 37.5
+          },
+          "nodeIndex": "CUOTAAREAOPERATIVA",
+          "nodeLineageTag": "028c704c-5077-44b9-a4f1-52bdfb07a25f",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 334,
+            "y": -12.5
+          },
+          "nodeIndex": "CUOTAENTIDAD",
+          "nodeLineageTag": "05a22eec-261f-4753-94d0-764fb64a519d",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": -12.5
+          },
+          "nodeIndex": "CUOTAMUNICIPIOS",
+          "nodeLineageTag": "09278074-c5dd-4904-b497-935c4f36b161",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 852,
+            "y": 51.5
+          },
+          "nodeIndex": "NOMINA",
+          "nodeLineageTag": "2dbfe094-48d8-4df4-8a04-fcc0d585357c",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1320,
+            "y": 63.5
+          },
+          "nodeIndex": "CUOTA_ENCUESTADOR",
+          "nodeLineageTag": "e4df9bb0-1bb2-4a74-8dc9-6f878f58c2d0",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2122.18475118063,
+            "y": -12.5
+          },
+          "nodeIndex": "ANALISIS_CUOTAS",
+          "nodeLineageTag": "40b33d49-53ba-4b7d-8bdb-cc34cab7a001",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1838,
+            "y": 30.565109177342265
+          },
+          "nodeIndex": "DIM_ESTRATO",
+          "nodeLineageTag": "60b33d49-53ba-4b7d-8bdb-cc34cab7a003",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2406.3616394153596,
+            "y": 98.824992632435
+          },
+          "nodeIndex": "DIM_MUNICIPIO",
+          "nodeLineageTag": "50b33d49-53ba-4b7d-8bdb-cc34cab7a002",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas las tablas",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas las tablas",
+  "defaultDiagram": "Todas las tablas"
+}

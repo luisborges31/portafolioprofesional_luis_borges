@@ -1,0 +1,43 @@
+Cuadro Comparativo Detallado (B5:G18): Desglosa para cada uno de los 12 segmentos demográficos (sexo y grupo etario) la muestra fijada en CUOTAMUNICIPIOS!D13:AA20, la cantidad real levantada en campo, el balance neto (déficit/exceso) y el porcentaje de cumplimiento, culminando en la fila de TOTAL GENERAL.
+Matriz de Cumplimiento Porcentual (I5:L13): Cruza de forma matricial los grupos de edad con ambos sexos, calculando el % Levantado / Muestra por celda, subtotales por grupo etario y totales consolidados por sexo (Total Sexo).
+Matriz de Balance en Unidades (I16:L24): Presenta las cantidades exactas de encuestas faltantes (déficit negativo) o sobrantes por grupo y sexo con totales cruzados de balance territorial.
+Formato Condicional de Alerta:
+🔴 Rojo suave (< 75.0%): Alerta grupos con rezago crítico de levantamiento frente a la meta (por ejemplo, hombres de 36-45 años con 51.5% o mujeres de 55+ con 58.6%).
+🟡 Amarillo (75.0% - 100.0%): Cuotas con avance regular en progreso (por ejemplo, mujeres 20-25 años con 75.9%).
+🟢 Verde (> 100.0%): Cuotas que han superado o completado la muestra asignada.
+Gráfico Comparativo de Control (B21:G37): Gráfico de columnas agrupadas que sitúa frente a frente la muestra original vs. el levantamiento real para cada segmento, permitiendo identificar brechas operativas a simple vista.
+✅ Completed Actions
+Estructura y Reportes: Creación de la hoja ANALISIS_CUOTAS con título ejecutivo, tabla detallada vinculada mediante fórmulas dinámicas SUM a los municipios evaluados y doble matriz con totales cruzados.
+Visualización y Alertas: Configuración de reglas de formato condicional semafórico para monitoreo de riesgo e inserción del gráfico comparativo de barras agrupadas debidamente rotulado y formateado.
+elector de Municipio (B4:D4): Permite alternar entre la vista global consolidada (TODOS) y cualquiera de los 8 municipios registrados (JOSE FELIX RIVAS, GIRARDOT, LIBERTADOR, SANTIAGO MARIÐO, SANTOS MICHELENA, SUCRE, ZAMORA, FRANCISCO LINARES ALCANTARA).
+Tabla Principal Parametrizada (B5:G18): Las columnas de Muestra Asignada (D6:D17) y Levantamiento Real (E6:E17) emplean fórmulas condicionales SUMIFS vinculadas a la hoja CUOTAMUNICIPIOS. Al seleccionar un municipio, filtran automáticamente las cuotas específicas; al elegir (TODOS), agregan la totalidad del estado.
+Matrices y Gráfico Conectados: Las matrices de cumplimiento porcentual (I5:L13), balance de campo (I16:L24) y el gráfico comparativo inferior se sincronizan instantáneamente con el filtro sin requerir ajustes manuales.
+✅ Completed Actions
+Controles Interactivos: Se insertó la etiqueta descriptiva en B4 y el menú desplegable con validación de datos en C4:D4.
+Automatización de Fórmulas: Se reescribieron las 24 fórmulas de muestra y levantamiento en D6:E17 utilizando funciones IF y SUMIFS.
+Diseño y Estilo: Se aplicó una paleta visual integrada con bordes y tipografía consistente con la estética del informe.
+Inspección Visual: Se verificó el funcionamiento reactivo al alternar municipios individuales y el total general.
+La nueva sección evalúa la fidelidad demográfica del levantamiento de campo considerando los 12 grupos combinados de sexo y rango de edad (6 femeninos y 6 masculinos) definidos en la hoja CUOTAMUNICIPIOS.
+Métrica / Columna	Rango	Interpretación Metodológica
+Muestra Total	J28:J35	Suma de las cuotas asignadas para las 12 categorías demográficas del municipio.
+Levantamiento Real	K28:K35	Total de encuestas efectivas registradas en campo en todas las categorías.
+% Cumplimiento	L28:L35	Porcentaje global de avance del municipio frente a su meta total asignada.
+Coef. Variación (CV)	M28:M35	Mide la dispersión relativa del cumplimiento entre las 12 celdas demográficas: $$\text{CV} = \frac{\sigma(r)}{\mu(r)}$$ Donde $r_i = \frac{\text{Levantado}_i}{\text{Muestra}_i}$. Un valor cercano a $0%$ indica levantamiento perfectamente equilibrado; valores altos revelan sobrecuotas en unos grupos y déficit en otros.
+Diagnóstico	N28:N35	Semáforo de calidad de levantamiento:
+
+• Óptimo ($\le 15%$): Grupos equilibrados proporcionalmente.
+
+• Moderado ($15% - 25%$): Desviaciones leves entre edades o sexos.
+
+• Alta Dispersión ($> 25%$): Sesgo o desbalance severo en campo.
+
+• Sin inicio: Municipio sin registros levantados.
+✅ Completed Actions
+Estructura y Fórmulas Estadísticas
+Se insertaron los encabezados y filas en ANALISIS_CUOTAS!I26:N35 con consolidación dinámica de los 8 municipios de Aragua.
+Se programaron fórmulas matriciales con LET y HSTACK que calculan de forma exacta la desviación estándar y el promedio relativo de cumplimiento entre los 12 grupos demográficos.
+Diseño y Semáforo Visual
+Se aplicó la paleta cromática corporativa institucional (encabezados #4B5C92 con tipografía blanca y subtítulos #DEE0F8).
+Se configuraron 11 reglas de formato condicional con alertas semafóricas para el porcentaje de avance, el coeficiente de variación y las etiquetas de diagnóstico.
+Visualización Gráfica
+Se diseñó e insertó el gráfico de columnas comparativo en ANALISIS_CUOTAS!I37:N52 enlazado a la tasa de variación de cada municipio para auditoría visual inmediata.

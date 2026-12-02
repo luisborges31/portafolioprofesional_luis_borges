@@ -1,0 +1,144 @@
+﻿Informe Metodológico: Sistema Integral de Gestión, Auditoría y Seguimiento de Encuestas en Campo
+________________
+1. Ficha Técnica del Proyecto (Resumen para Portafolio)
+* Nombre del Sistema: Sistema de Seguimiento Operativo de Cuotas, Calidad Geográfica y Productividad en Campo.
+* Ámbito de Aplicación: Investigación de opinión pública y levantamiento de encuestas presenciales mediante muestreo por cuotas.
+* Caso Piloto Implementado: Estado Aragua, Venezuela (1.640 encuestas asignadas, 8 municipios, 15 encuestadores activos) con módulo escalable a las 24 entidades federales del país.
+* Stack Tecnológico: Formularios de captura móvil georreferenciada, Google Sheets / Excel Avanzado, Power BI (modelo PBIP), Power Query (M) y DAX.
+* Competencias Clave Demostradas: Automatización de captura en campo, ingeniería y limpieza de datos, estadística aplicada (Coeficiente de Variación y control ), modelado semántico, diseño de KPIs en DAX y visualización geoespacial interactiva.
+________________
+2. Introducción
+
+
+En los estudios de opinión pública y encuestas presenciales, la calidad de las inferencias estadísticas depende directamente de la rigurosidad con la que se ejecuta el trabajo de campo. Sin un monitoreo continuo, los operativos enfrentan riesgos críticos: sesgos demográficos por sobre-representación de grupos de fácil acceso (descuido de cuotas juveniles o masculinas), concentración geográfica en zonas céntricas, retrasos operativos no detectados a tiempo y posibles irregularidades en el levantamiento (registros duplicados o fuera del área asignada).
+
+
+Para resolver estos desafíos, se diseñó e implementó una solución tecnológica integral (end-to-end) que conecta la captura de datos en campo con un ecosistema analítico dual: una plataforma operativa de control diario en Google Sheets / Excel Avanzado y un modelo de inteligencia de negocios en Power BI. Este documento describe la arquitectura metodológica, los componentes técnicos y las habilidades aplicadas en cada fase del proyecto.
+________________
+3. Finalidad y Alcance3.1. Finalidad
+
+
+Garantizar la representatividad estadística, la integridad geográfica y la eficiencia operativa durante todo el ciclo de vida del levantamiento de encuestas, proporcionando a la coordinación de campo y a la gerencia una visión en tiempo real del cumplimiento de cuotas, el ritmo de producción y las alertas de calidad.3.2. Alcance
+   * Alcance Operativo: Cubre desde la parametrización de la muestra teórica y la asignación de rutas por cuadrilla, hasta la conciliación de registros efectivos, el cálculo de honorarios de nómina y la visualización ejecutiva.
+   * Alcance Geográfico: Validado integralmente en un operativo de 1.640 encuestas en 8 municipios del Estado Aragua, y estructurado mediante tablas maestras nacionales (CUOTAS_ESTADOS y ANALISIS_ESTADOS) para soportar el despliegue en los 24 estados de Venezuela.
+   * Alcance Analítico: Integra control de cuotas demográficas, auditoría espacial mediante coordenadas UTM y Latitud/Longitud, y control estadístico de procesos para detectar anomalías diarias de productividad.
+________________
+4. Objetivos4.1. Objetivo General
+
+
+Desarrollar un sistema automatizado de gestión, validación y visualización de datos que asegure el cumplimiento estricto de las cuotas muestrales y la calidad territorial de los levantamientos de encuestas en campo.4.2. Objetivos Específicos
+   1. Automatizar la captura y georreferenciación: Registrar cada entrevista mediante formulario móvil con marca de tiempo y coordenadas geográficas (UTM y decimales) verificables en mapa.
+   2. Controlar el equilibrio muestral: Monitorear el avance real frente a las metas asignadas por entidad, municipio, parroquia, sexo y rango etario, evitando compensaciones automáticas no autorizadas entre estratos.
+   3. Auditar la calidad e integridad del dato: Detectar registros no efectivos (reemplazos), identificadores duplicados, tiempos atípicos de levantamiento y desviaciones estadísticas en el ritmo diario ().
+   4. Optimizar la gestión administrativa: Vincular el código operativo del encuestador con su registro de nómina y cálculo de pagos según producción validada, protegiendo los datos personales en la capa analítica.
+   5. Facilitar la toma de decisiones: Construir tableros interactivos en Google Sheets y Power BI que permitan segmentar el rendimiento por encuestador, municipio y estrato demográfico en cuestión de segundos.
+________________
+5. Cobertura y Desagregación
+
+
+El sistema opera bajo un esquema jerárquico de desagregación territorial, demográfica y operativa:
+      * Desagregación Geográfica:
+      * Nacional: 24 Entidades Federales (CUOTAS_ESTADOS, ANALISIS_ESTADOS).
+      * Estadal / Municipal / Parroquial: 8 municipios del Estado Aragua (GIRARDOT, SUCRE, ZAMORA, FRANCISCO LINARES ALCÁNTARA, SANTIAGO MARIÑO, LIBERTADOR, JOSÉ FELIX RIBAS, SANTOS MICHELENA) y sus respectivas parroquias (CUOTAMUNICIPIOS).
+      * Micro-territorial: Áreas operativas, urbanizaciones, barrios, sectores y vías de referencia (CUOTAAREAOPERATIVA).
+      * Desagregación Demográfica:
+      * Sexo: Mujeres y Hombres.
+      * Grupos de Edad (6 estratos): 15-19, 20-25, 26-35, 36-45, 46-54 y 55+.
+      * Desagregación Operativa:
+      * Por Encuestador: Seguimiento individualizado de 15 operadores (ENC-01 a ENC-15), con cuota asignada, realizadas, pendientes, promedio diario, días restantes y fecha estimada de cierre.
+________________
+6. Arquitectura del Sistema y Habilidades Empleadas por EtapaEtapa 1: Captura de Datos y Automatización en Campo
+
+
+El proceso inicia en el terreno cuando cada encuestador completa una entrevista a través de un formulario digital móvil diseñado para estandarizar la entrada de datos y minimizar errores de transcripción.
+      * Componentes de Captura:
+      * Registro automático de ID Encuesta, Fecha Registro (con marca de tiempo exacta), ID Encuestador, Municipio, Parroquia / Sector, Sexo, Rango de Edad y Estatus Encuesta (Efectiva / Reemplazo).
+      * Captura geoespacial en coordenadas planas (Zona UTM, UTM Este (X), UTM Norte (Y)) y geográficas (Latitud, Longitud), generando automáticamente la columna Ubicación Google Maps para auditoría visual directa.
+      * Habilidades Empleadas:
+      * Diseño de instrumentos de captura digital orientados a la integridad del dato.
+      * Automatización de flujos de ingesta de datos desde campo hacia la nube.
+      * Georreferenciación aplicada (conversión y manejo de sistemas de coordenadas UTM y decimales).
+________________
+Etapa 2: Procesamiento de Datos en Google Sheets / Excel Avanzado
+
+
+Una vez ingresados en REGISTRO_ENCUESTAS, los microdatos se cruzan con las tablas paramétricas y de control mediante una arquitectura modular de 11 hojas:
+      1. Tablas Paramétricas de Cuotas (CUOTAENTIDAD, CUOTAMUNICIPIOS, CUOTAAREAOPERATIVA, CUOTAS_ESTADOS): Almacenan los techos muestrales oficiales desglosados por entidad, municipio, parroquia y estrato demográfico.
+      2. Gestión de Personal y Pagos (NOMINA, CALCULO PAGO): Asocian cada código de encuestador (ENC-XX) con su identidad, banco, datos de Pago Móvil y liquidación de honorarios según encuestas efectivas.
+      3. Motor de Conciliación (SEGUIMIENTO_CUOTAS): Consolida el avance por encuestador y por municipio, calcula brechas (Pendientes, Diferencia), tasas de cumplimiento (% Avance) y razones de cobertura por cada grupo de edad y sexo.
+      4. Análisis Estadístico de Dispersión (ANALISIS_CUOTAS, ANALISIS_ESTADOS): Evalúa el déficit/exceso por estrato y calcula el Coeficiente de Variación (CV) por municipio y por estado para emitir diagnósticos automáticos sobre la homogeneidad del levantamiento.
+      5. Control de Ritmo (): Monitorea el volumen diario levantado frente a bandas estadísticas normales para identificar picos anómalos o caídas bruscas de productividad.
+         * Habilidades Empleadas:
+         * Excel / Google Sheets Avanzado: Uso de funciones condicionales y de agregación multidimensional, búsqueda y referencia dinámica, cálculo de métricas estadísticas (desviación estándar, coeficiente de variación, proyección de días restantes).
+         * Control de Calidad de Datos (Data QA): Conciliación de registros duplicados, filtrado estricto por estatus Efectiva y validación cruzada entre cuotas oficiales y cuotas asignadas a cuadrillas.
+________________
+Etapa 3: Tablas y Gráficos Diseñados en Google Sheets
+
+
+Para transformar los cálculos en información accionable dentro de la misma hoja de cálculo, se diseñaron tablas ejecutivas y 6 gráficos analíticos distribuidos en tres vistas clave:
+         * Hoja DASHBOARD_INTERACTIVO:
+         * Tablas: Ficha dinámica por encuestador activo (selector de ID ACTIVO), matriz de cobertura demográfica con balance vs. meta, tabla de control estadístico diario y visor de encuestas filtradas con enlace a Google Maps.
+         * Gráficos:
+         1. Cumplimiento Demográfico (% Cobertura vs Meta): Gráfico de barras horizontales apiladas que contrasta la cobertura alcanzada frente al déficit/exceso por sexo y grupo de edad.
+         2. Levantamiento Diario y Control Estadístico (): Gráfico de columnas apiladas por fecha que distingue visualmente las jornadas dentro de rango normal (azul) de las jornadas con alerta estadística (rojo).
+            * Hoja ANALISIS_CUOTAS:
+            * Tablas: Matriz de cumplimiento demográfico y tabla de dispersión municipal con CV y diagnóstico.
+            * Gráficos:
+
+3. Comparativo de Cuotas: Muestra Asignada vs. Levantamiento Real: Gráfico de columnas agrupadas por estrato demográfico.
+
+4. Coeficiente de Variación Demográfico por Municipio: Gráfico de columnas que expone qué municipios presentan mayor desequilibrio interno en sus cuotas.
+               * Hoja ANALISIS_ESTADOS:
+               * Tablas: Tablas de balance demográfico y matriz nacional de dispersión por entidad federal.
+               * Gráficos:
+
+5. Balance de Cuotas por Estrato Demográfico (Muestra vs. Real): Comparativo de columnas agrupadas a nivel nacional/estadal.
+
+6. Dispersión Demográfica: Coeficiente de Variación (CV) por Estado: Comparativo de columnas para las entidades federales.
+                  * Habilidades Empleadas:
+                  * Diseño de tableros interactivos nativos en hojas de cálculo.
+                  * Visualización de datos orientada a la detección de brechas y anomalías (uso intencional de paletas semánticas, barras apiladas y escalas comparativas).
+________________
+Etapa 4: Modelado Semántico y Dashboard Interactivo en Power BI
+
+
+Para escalar el análisis visual, habilitar el filtrado cruzado y ofrecer exploración cartográfica de alta precisión, se desarrolló un proyecto en Power BI (formato PBIP) conectado al libro fuente:
+                  * Transformación y Modelado (Power Query / M):
+                  * Creación de la tabla CUOTA_ENCUESTADOR en lenguaje M con las 15 cuotas individuales, vinculada mediante relación activa a REGISTRO_ENCUESTAS a través de ID Encuestador.
+                  * Gobierno y Privacidad de Datos: Reducción de la consulta NOMINA en Power Query para conservar únicamente el código de encuestador y municipio, excluyendo del modelo analítico información sensible (cédula, teléfonos y cuentas bancarias).
+                  * Lógica Analítica (DAX — Medidas seguimiento campo.dax):
+                  * Desarrollo de medidas explícitas para contabilizar exclusivamente entrevistas con estatus exacto Efectiva, calcular cuota asignada total de forma dinámica, separar pendientes sin compensar de excesos sobre cuota, medir avance porcentual y evaluar calidad geográfica.
+                  * Páginas del Informe:
+                  1. Avance y control: Tarjetas KPI globales (efectivas, cuota total, % cumplimiento y saldo pendiente neto) y gráficos comparativos de cuota vs. efectivas por encuestador, evolución diaria y desempeño por municipio con tooltips detallados de pendientes y excesos.
+                  2. Mapa y cobertura: Dos mapas interactivos que representan cada entrevista individual por ID Encuesta coloreada por municipio (eliminando agregaciones indebidas de coordenadas para evitar desplazamientos erróneos), con tooltips contextuales (fecha, encuestador, parroquia/sector, estatus) y gráficos de distribución observada por sexo y edad.
+                  * Habilidades Empleadas:
+                  * Modelado relacional en Power BI (PBIP) y transformación ETL con Power Query (M).
+                  * Programación de lógica de negocio en DAX (separación de saldos positivos y sobrecupos).
+                  * Visualización geoespacial de precisión y diseño de experiencia de usuario (UX) mediante interacción cruzada y tooltips informativos.
+________________
+7. Limitaciones Metodológicas y Lecciones Aprendidas
+
+
+Todo sistema analítico riguroso debe documentar sus límites operativos y las reglas de negocio identificadas durante la auditoría de datos:
+                  1. Conciliación de Estatus (Efectiva vs. Reemplazo) e IDs Repetidos: Durante la auditoría se detectaron casos con estatus Reemplazo y registros con ID Encuesta repetido que presentaban coordenadas distintas. El sistema no los excluye ni los suma ciegamente de forma automática; requiere validación de coordinación para evitar distorsionar el avance real.
+                  2. Estandarización de Etiquetas Demográficas: En las tablas fuente originales coexistía la etiqueta masculina 60_y_mas frente al criterio metodológico unificado de 55+ para ambos sexos. Se documentó la regla de homologación para mantener la consistencia entre las cuotas de entrada y los gráficos de salida.
+                  3. No Compensación Automática de Sobrecupos: Un encuestador o municipio que supera su cuota asignada genera un exceso que no debe compensar automáticamente el déficit de otra jurisdicción o estrato demográfico sin aprobación metodológica, ya que alteraría la representatividad territorial de la muestra.
+                  4. Proyección de Fechas de Cierre: El cálculo de días restantes y fecha estimada de finalización en la hoja de seguimiento depende de los promedios diarios recientes; en operativos reales debe ajustarse considerando calendario laboral y disponibilidad en campo.
+                  5. Validación de Datum Geográfico: Aunque las coordenadas decimales permiten graficar puntos individuales con precisión, cualquier cálculo formal de distancias o radios de cobertura requiere confirmar el datum de origen de los dispositivos de captura.
+________________
+8. Estructura Sugerida para Publicación en Portafolio Personal
+
+
+Dado que cuentas con una carpeta en Google Drive que incluye un video del formulario de captura en campo y capturas de las tablas, gráficos y análisis en Excel y Power BI, te sugiero organizar la página de tu portafolio siguiendo esta narrativa visual:
+                  1. Hero / Encabezado: Título del proyecto + Resumen de impacto ("Control en tiempo real de 1.640 encuestas en 8 municipios con auditoría geoespacial y modelo BI").
+                  2. El Problema y la Solución: Breve síntesis de las Secciones 2 y 3 de este informe.
+                  3. Demostración de Captura (Video): Incrusta aquí el video del formulario de levantamiento en campo explicando cómo se automatiza la captura de fecha, variables demográficas y coordenadas UTM/Maps.
+                  4. Ingeniería y Control en Google Sheets / Excel (Capturas): Muestra las capturas de SEGUIMIENTO_CUOTAS, ANALISIS_CUOTAS y DASHBOARD_INTERACTIVO, destacando las fórmulas de conciliación, el Coeficiente de Variación y las alertas .
+                  5. Inteligencia de Negocios en Power BI (Capturas): Muestra las capturas de las páginas Avance y control y Mapa y cobertura, resaltando el modelo en Power Query, la privacidad de datos en NOMINA y las medidas DAX que separan pendientes de excesos.
+                  6. Rigor Metodológico (Limitaciones): Incluye un bloque breve con los hallazgos de control de calidad (IDs duplicados, estatus Reemplazo, homologación 55+), ya que esto demuestra criterio analítico senior más allá de la herramienta.
+
+
+
+
+Fuentes:
+                     * Diseño seguimiento y dashboard.md

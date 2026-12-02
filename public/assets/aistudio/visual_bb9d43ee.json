@@ -1,0 +1,166 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "d4b92f86ae087867d659",
+  "position": {
+    "x": 10.857965702317058,
+    "y": 0,
+    "z": 0,
+    "height": 908.44979709386041,
+    "width": 1056.841995025527,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "map",
+    "query": {
+      "queryState": {
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "REGISTRO_ENCUESTAS"
+                    }
+                  },
+                  "Property": "Longitud"
+                }
+              },
+              "queryRef": "REGISTRO_ENCUESTAS.Longitud",
+              "nativeQueryRef": "Longitud"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "REGISTRO_ENCUESTAS"
+                    }
+                  },
+                  "Property": "Latitud"
+                }
+              },
+              "queryRef": "REGISTRO_ENCUESTAS.Latitud",
+              "nativeQueryRef": "Latitud"
+            }
+          ]
+        },
+        "Details": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "REGISTRO_ENCUESTAS"
+                    }
+                  },
+                  "Property": "ID Encuesta"
+                }
+              },
+              "queryRef": "REGISTRO_ENCUESTAS.ID Encuesta",
+              "nativeQueryRef": "ID Encuesta"
+            }
+          ]
+        },
+        "Legend": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "REGISTRO_ENCUESTAS"
+                    }
+                  },
+                  "Property": "Municipio"
+                }
+              },
+              "queryRef": "REGISTRO_ENCUESTAS.Municipio",
+              "nativeQueryRef": "Municipio"
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "REGISTRO_ENCUESTAS"
+                    }
+                  },
+                  "Property": "ID Encuestador"
+                }
+              },
+              "queryRef": "REGISTRO_ENCUESTAS.ID Encuestador",
+              "nativeQueryRef": "Encuestador"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "REGISTRO_ENCUESTAS"
+                    }
+                  },
+                  "Property": "Parroquia / Sector"
+                }
+              },
+              "queryRef": "REGISTRO_ENCUESTAS.Parroquia / Sector",
+              "nativeQueryRef": "Parroquia / Sector"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "REGISTRO_ENCUESTAS"
+                    }
+                  },
+                  "Property": "Estatus Encuesta"
+                }
+              },
+              "queryRef": "REGISTRO_ENCUESTAS.Estatus Encuesta",
+              "nativeQueryRef": "Estatus"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "REGISTRO_ENCUESTAS"
+                    }
+                  },
+                  "Property": "Fecha dia"
+                }
+              },
+              "queryRef": "REGISTRO_ENCUESTAS.Fecha dia",
+              "nativeQueryRef": "Fecha"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "REGISTRO_ENCUESTAS"
+                    }
+                  },
+                  "Property": "Rango de Edad"
+                }
+              },
+              "queryRef": "REGISTRO_ENCUESTAS.Rango de Edad",
+              "nativeQueryRef": "Grupo de edad"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
